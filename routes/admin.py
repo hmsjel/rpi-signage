@@ -397,18 +397,20 @@ def admin():
                 p_view = request.form.get("program_view", "calendar").strip()
                 p_from = request.form.get("program_from", "").strip()
                 p_to = request.form.get("program_to", "").strip()
+                p_height = request.form.get("program_height", "700").strip()
 
                 set_indstilling(conn, "program_id", p_id)
                 set_indstilling(conn, "program_track", p_track)
                 set_indstilling(conn, "program_view", p_view)
                 set_indstilling(conn, "program_from", p_from)
                 set_indstilling(conn, "program_to", p_to)
+                set_indstilling(conn, "program_height", p_height)
 
                 s_bredde = get_indstilling(conn, "sidebar_bredde", 200)
                 url_dele = [
                     f"id={p_id}",
                     f"columnWidth={s_bredde}",
-                    "height=800",
+                    f"height={p_height}",
                     "allowToChangeProgramView=false",
                     f"defaultProgramView={p_view}",
                     "buttonColor=1632a8",
@@ -667,6 +669,14 @@ def admin():
             )
         )
 
+        program_height = (
+            get_indstilling(
+                conn,
+                "program_height",
+                "700"
+            )
+        )
+
         vis_program = (
             get_indstilling(
                 conn,
@@ -785,6 +795,10 @@ def admin():
 
         program_to=(
             program_to
+        ),
+
+        program_height=(
+            program_height
         ),
 
         vis_program=(
@@ -1180,15 +1194,37 @@ def reboot_system():
             url_for("auth.login")
         )
 
+    session.clear()
+
+    login_url = url_for("auth.login")
+
     subprocess.Popen(
         ["sudo", "reboot"]
     )
 
-    return """
-    <html>
-    <body style="font-family: Arial; text-align: center; padding-top: 50px; background: #f4f5f9;">
-        <h2>Raspberry Pi genstarter nu...</h2>
-        <p>Vent cirka 30-45 sekunder, og genindlaes derefter siden.</p>
+    return f"""
+    <!DOCTYPE html>
+    <html lang="da">
+    <head>
+        <meta charset="UTF-8">
+        <title>Genstarter...</title>
+    </head>
+    <body style="font-family: Arial, sans-serif; text-align: center; padding-top: 80px; background: #f4f5f9; color: #222;">
+        <h2>&#128260; Raspberry Pi genstarter nu...</h2>
+        <p>Du bliver automatisk sendt tilbage til login om <span id="sek">40</span> sekunder.</p>
+
+        <script>
+            let sek = 40;
+            const el = document.getElementById("sek");
+            setInterval(() => {{
+                sek--;
+                if (sek >= 0) el.textContent = sek;
+            }}, 1000);
+
+            setTimeout(() => {{
+                window.location.href = "{login_url}";
+            }}, 40000);
+        </script>
     </body>
     </html>
     """

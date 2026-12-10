@@ -130,50 +130,95 @@ body {
    ============================================================ */
 
 .clock-section {
-
-    margin-bottom: 1px;
-
-    border-bottom:
-        1px solid #222;
-
-    padding-bottom: 1px;
-
+    margin-bottom: 5px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 15px;
     width: 100%;
-
     position: relative;
+    transition: transform 1s ease;
 
-    transition:
-        transform 1s ease;
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: center;
+    gap: 12px;
 }
-
 
 /* DATO */
 
 #date {
-
-    font-size: 14px;
-
-    letter-spacing:
-        1.5px;
-
+    font-size: 15px;
+    letter-spacing: 1px;
     color: #888;
-
-    text-transform:
-        uppercase;
+    text-transform: uppercase;
+    margin: 0;
 }
-
 
 /* KLOKKESLÆT */
 
 #time {
-
-    font-size: 30px;
-
+    font-size: 28px;
     font-weight: bold;
-
     color: #fff;
+    margin: 0;
+}
 
-    margin-top: 1px;
+/* ============================================================
+   VEJR
+   ============================================================ */
+
+.weather {
+    margin-top: 15px;
+    padding-top: 5px;
+    width: 100%;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* VEJR IKON */
+
+#weather-icon {
+    font-size: 32px;
+    margin: 0;
+}
+
+/* VEJR INFORMATION */
+
+.weather-info {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+    width: auto;
+}
+
+/* BY */
+
+#weather-city {
+    font-size: 16px;
+    color: #aaa;
+    margin: 0;
+}
+
+/* TEMPERATUR */
+
+#weather-temp {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* BESKRIVELSE */
+
+#weather-description {
+    font-size: 15px;
+    color: #aaa;
+    margin: 0;
+    text-transform: capitalize;
 }
 
 
@@ -216,81 +261,6 @@ body {
 }
 
 
-/* ============================================================
-   VEJR
-   ============================================================ */
-
-.weather {
-
-    margin-top: 0px;
-
-    padding-top: 0px;
-
-    width: 100%;
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-}
-
-
-/* VEJR IKON */
-
-#weather-icon {
-
-    font-size: 30px;
-
-    margin-bottom: 1px;
-}
-
-
-/* VEJR INFORMATION */
-
-.weather-info {
-
-    text-align: center;
-
-    width: 100%;
-}
-
-
-/* BY */
-
-#weather-city {
-
-    font-size: 16px;
-
-    color: #aaa;
-
-    margin-bottom: 3px;
-}
-
-
-/* TEMPERATUR */
-
-#weather-temp {
-
-    font-size: 30px;
-
-    font-weight: bold;
-}
-
-
-/* BESKRIVELSE */
-
-#weather-description {
-
-    font-size: 15px;
-
-    color: #aaa;
-
-    margin-top: 5px;
-
-    text-transform:
-        capitalize;
-}
 
 
 /* ============================================================
@@ -301,9 +271,7 @@ body {
     margin-top: 20px;
     padding-top: 0;
     border-top: 1px solid #222;
-    width: calc(100% + 40px);
-    margin-left: -20px;
-    margin-right: -20px;
+    width: 100%;
     flex: 1;
     overflow: hidden;
     position: relative;

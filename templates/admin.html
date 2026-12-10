@@ -78,7 +78,7 @@
             display: grid;
 
             grid-template-columns:
-                repeat(4, minmax(0, 1fr));
+                repeat(5, minmax(0, 1fr));
 
             gap: 14px;
         }
@@ -101,10 +101,14 @@
 
         .card h2 {
 
-            font-size: 17px;
+            margin-top: 0;
+            margin-bottom: 12px;
 
-            margin:
-                0 0 15px;
+            font-size: 16px;
+
+            border-bottom: 1px solid #eee;
+
+            padding-bottom: 8px;
         }
 
 
@@ -112,12 +116,12 @@
 
             display: block;
 
-            font-weight: bold;
+            margin-top: 8px;
+            margin-bottom: 4px;
 
             font-size: 13px;
 
-            margin:
-                10px 0 5px;
+            font-weight: bold;
         }
 
 
@@ -126,14 +130,13 @@
 
             width: 100%;
 
-            padding: 9px;
+            padding: 8px;
 
-            border:
-                1px solid #ccc;
+            border: 1px solid #ccc;
 
-            border-radius: 5px;
+            border-radius: 6px;
 
-            font-size: 14px;
+            font-size: 13px;
         }
 
 
@@ -141,97 +144,53 @@
 
             width: 100%;
 
-            border: 0;
+            margin-top: 10px;
 
-            border-radius: 5px;
+            padding: 9px;
 
-            padding: 10px;
+            border: none;
 
-            margin-top: 12px;
+            border-radius: 6px;
 
             color: white;
 
+            font-weight: bold;
+
             cursor: pointer;
 
-            font-size: 14px;
+            font-size: 13px;
         }
 
 
-        button:hover {
-
-            opacity: .9;
-        }
-
-
-        .blue {
-            background: #0d6efd;
-        }
-
-
-        .green {
-            background: #28a745;
-        }
-
-
-        .gray {
-            background: #6c757d;
-        }
-
-
-        .cyan {
-            background: #17a2b8;
-        }
-
-
-        .purple {
-            background: #6f42c1;
-        }
-
-
-        .orange {
-            background: #fd7e14;
-        }
+        .blue { background: #0d6efd; }
+        .green { background: #28a745; }
+        .gray { background: #6c757d; }
+        .red { background: #dc3545; }
 
 
         /* ====================================================
            STORAGE
            ==================================================== */
 
-        .storage {
+        .storage-bar {
 
-            margin-top: 16px;
-        }
-
-
-        .storage-title {
-
-            font-size: 20px;
-
-            font-weight: bold;
-
-            margin-bottom: 10px;
-        }
-
-
-        .progress {
-
-            width: 100%;
-
-            height: 22px;
+            height: 16px;
 
             background: #e9ecef;
 
-            border-radius: 15px;
+            border-radius: 8px;
 
             overflow: hidden;
+
+            margin: 10px 0;
         }
 
 
-        .progress-bar {
+        .storage-fill {
 
             height: 100%;
 
-            background: #0d6efd;
+            background: #28a745;
         }
 
 
@@ -239,184 +198,166 @@
 
             font-size: 13px;
 
-            color: #666;
-
-            margin-top: 8px;
+            line-height: 1.5;
         }
 
 
         /* ====================================================
-           CONTENT
+           SECTION
            ==================================================== */
 
-        .content-grid {
+        .section {
 
-            display: grid;
+            margin-top: 22px;
 
-            grid-template-columns:
-                1fr 1.25fr;
+            background: white;
 
-            gap: 16px;
+            padding: 18px;
 
-            margin-top: 16px;
+            border-radius: 9px;
+
+            box-shadow:
+                0 3px 10px rgba(0,0,0,.08);
         }
 
 
-        .table-wrap {
+        .section h2 {
 
-            overflow-x: auto;
+            margin-top: 0;
+
+            font-size: 18px;
         }
 
+
+        /* ====================================================
+           NEWS FORM
+           ==================================================== */
+
+        .news-form {
+
+            display: flex;
+
+            gap: 10px;
+        }
+
+
+        .news-form input {
+
+            flex: 1;
+        }
+
+
+        .news-form button {
+
+            width: 180px;
+
+            margin-top: 0;
+        }
+
+
+        /* ====================================================
+           TABLE
+           ==================================================== */
 
         table {
 
             width: 100%;
 
             border-collapse: collapse;
+
+            margin-top: 12px;
         }
 
 
         th,
         td {
 
-            padding:
-                9px 7px;
+            padding: 10px;
 
-            border-bottom:
-                1px solid #e5e5e5;
+            border-bottom: 1px solid #eee;
 
             text-align: left;
 
-            font-size: 13px;
-
             vertical-align: middle;
+
+            font-size: 14px;
         }
 
 
         th {
 
-            background: #f7f7f7;
+            background: #f8f9fa;
         }
 
-
-        /* ====================================================
-           DELETE
-           ==================================================== */
-
-        .delete {
-
-            color: #dc3545;
-
-            text-decoration: none;
-
-            font-weight: bold;
-        }
-
-
-        /* ====================================================
-           PREVIEW
-           ==================================================== */
 
         .preview {
 
-            width: 70px;
-
-            height: 45px;
+            width: 110px;
+            height: 62px;
 
             object-fit: cover;
 
-            background: black;
+            border-radius: 6px;
 
-            border-radius: 4px;
+            background: black;
         }
 
 
-        /* ====================================================
-           STATUS
-           ==================================================== */
+        .badge {
 
-        .status {
+            padding: 5px 9px;
 
-            display: inline-block;
-
-            padding:
-                4px 8px;
-
-            border-radius: 5px;
+            border-radius: 6px;
 
             font-size: 12px;
 
             font-weight: bold;
 
-            white-space: nowrap;
+            display: inline-block;
         }
 
 
-        .status-active {
+        .badge-active {
 
-            color: #146c43;
+            background: #d4edda;
 
-            background: #d1e7dd;
+            color: #155724;
         }
 
 
-        .status-inactive {
+        .badge-inactive {
 
-            color: #495057;
+            background: #e2e3e5;
 
-            background: #e9ecef;
+            color: #383d41;
         }
 
 
-        .status-expired {
-
-            color: #842029;
-
-            background: #f8d7da;
-        }
-
-
-        .status-future {
-
-            color: #664d03;
+        .badge-scheduled {
 
             background: #fff3cd;
+
+            color: #856404;
+        }
+
+
+        .badge-expired {
+
+            background: #f8d7da;
+
+            color: #721c24;
         }
 
 
         /* ====================================================
-           EXPIRY
-           ==================================================== */
-
-        .expiry {
-
-            color: #198754;
-        }
-
-
-        .expiry-expired {
-
-            color: #dc3545;
-
-            font-weight: bold;
-        }
-
-
-        .expiry-today {
-
-            color: #fd7e14;
-
-            font-weight: bold;
-        }
-
-
-        /* ====================================================
-           DATE FORM
+           DATOFORM
            ==================================================== */
 
         .date-form {
 
             display: flex;
+
+            flex-direction: column;
 
             gap: 5px;
         }
@@ -424,20 +365,13 @@
 
         .date-form input {
 
-            min-width: 130px;
+            min-width: 145px;
         }
 
 
         .date-form button {
 
-            width: auto;
-
-            margin: 0;
-
-            padding:
-                7px 10px;
-
-            background: #0d6efd;
+            margin-top: 2px;
         }
 
 
@@ -447,97 +381,119 @@
 
         .switch {
 
-            transform:
-                scale(1.2);
+            position: relative;
+
+            display: inline-block;
+
+            width: 46px;
+            height: 24px;
+        }
+
+
+        .switch input {
+
+            display: none;
+        }
+
+
+        .slider {
+
+            position: absolute;
+
+            inset: 0;
+
+            background: #ccc;
+
+            border-radius: 24px;
 
             cursor: pointer;
+
+            transition: .25s;
         }
 
 
-        .switch:disabled {
+        .slider:before {
 
-            cursor: not-allowed;
+            content: "";
 
-            opacity: .45;
+            position: absolute;
+
+            width: 18px;
+            height: 18px;
+
+            left: 3px;
+            bottom: 3px;
+
+            background: white;
+
+            border-radius: 50%;
+
+            transition: .25s;
         }
 
 
-        /* ====================================================
-           HINT
-           ==================================================== */
+        input:checked + .slider {
 
-        .hint {
-
-            color: #777;
-
-            font-size: 12px;
-
-            margin-top: 8px;
+            background: #28a745;
         }
 
 
-        /* ====================================================
-           ACTION BUTTON
-           ==================================================== */
+        input:checked + .slider:before {
 
-        .save-button {
-
-            width: auto;
-
-            margin: 0;
-
-            padding:
-                7px 12px;
-
-            background: #0d6efd;
+            transform: translateX(22px);
         }
 
 
         /* ====================================================
-           MOBILE
+           DELETE LINK
            ==================================================== */
+
+        .delete-btn {
+
+            background: #dc3545;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 8px 12px;
+
+            border-radius: 6px;
+
+            display: inline-block;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
 
         @media (max-width: 1400px) {
 
             .settings-grid {
 
                 grid-template-columns:
-                    repeat(4, 1fr);
+                    repeat(3, minmax(0, 1fr));
             }
         }
 
 
-        @media (max-width: 1000px) {
+        @media (max-width: 900px) {
 
             .settings-grid {
 
                 grid-template-columns:
-                    repeat(2, 1fr);
+                    repeat(2, minmax(0, 1fr));
             }
         }
 
 
-        @media (max-width: 800px) {
+        @media (max-width: 650px) {
 
-            body {
+            .settings-grid {
 
-                padding: 12px;
-            }
-
-
-            .settings-grid,
-            .content-grid {
-
-                grid-template-columns: 1fr;
-            }
-
-
-            .topbar {
-
-                align-items:
-                    flex-start;
-
-                gap: 12px;
+                grid-template-columns:
+                    1fr;
             }
         }
 
@@ -549,1107 +505,823 @@
 <body>
 
 
-<!-- ========================================================
-     TOPBAR
-     ========================================================= -->
-
-<div class="topbar">
-
-    <h1>
-        &#128421;&#65039; Signage Admin Panel
-    </h1>
-
-
-    <div style="display: flex; gap: 10px; align-items: center;">
-
-        <form
-            action="{{ url_for('admin.reboot_system') }}"
-            method="POST"
-            style="margin: 0;"
-            onsubmit="return confirm('Er du sikker p\u00e5, at du vil genstarte hele Raspberry Pi-sk\u00e6rmen?')"
-        >
-            <button
-                type="submit"
-                style="background: #fd7e14; margin: 0; padding: 10px 18px; border-radius: 6px; width: auto;"
-            >
-                &#128260; Genstart sk&aelig;rm
-            </button>
-        </form>
-
-        <a
-            class="logout"
-            href="{{ url_for('auth.logout') }}"
-        >
-            &#8618; Log ud
-        </a>
-
-    </div>
-
-</div>
-
-
-
-<!-- ========================================================
-     SETTINGS
-     ========================================================= -->
-
-<div class="settings-grid">
-
-
     <!-- ====================================================
-         UPLOAD
+         TOPBAR
          ==================================================== -->
 
-    <div class="card">
+    <div class="topbar">
 
-        <h2>
-            &#9729;&#65039; Upload nyt medie
-        </h2>
+        <h1>
+            &#128421;&#65039; Signage Admin Panel
+        </h1>
 
+        <div style="display: flex; gap: 10px; align-items: center;">
 
-        <form
-            action="{{ url_for('admin.admin') }}"
-            method="POST"
-            enctype="multipart/form-data"
-        >
-
-            <label>
-                V&aelig;lg billede eller video:
-            </label>
-
-
-            <input
-                type="file"
-                name="medie_fil"
-                accept="image/*,video/*"
-                required
+            <form
+                action="{{ url_for('admin.reboot_system') }}"
+                method="POST"
+                style="margin: 0;"
+                onsubmit="return confirm('Er du sikker på, at du vil genstarte hele Raspberry Pi-skærmen?')"
             >
+                <button
+                    type="submit"
+                    style="background: #fd7e14; margin: 0; padding: 10px 18px; border-radius: 6px; width: auto;"
+                >
+                    &#128260; Genstart sk&aelig;rm
+                </button>
+            </form>
 
-
-            <label>
-                Startdato (valgfri):
-            </label>
-
-
-            <input
-                type="date"
-                name="start_dato"
+            <a
+                class="logout"
+                href="{{ url_for('auth.logout') }}"
             >
+                &#8618; Log ud
+            </a>
 
-
-            <label>
-                Udl&oslash;bsdato (valgfri):
-            </label>
-
-
-            <input
-                type="date"
-                name="udloeb_dato"
-            >
-
-
-            <button
-                class="blue"
-                type="submit"
-            >
-                Upload og aktiver
-            </button>
-
-        </form>
+        </div>
 
     </div>
 
 
-
     <!-- ====================================================
-         LOKAL NYHED
+         INDSTILLINGER
          ==================================================== -->
 
-    <div class="card">
-
-        <h2>
-            &#128240; Tilf&oslash;j rullende nyhed
-        </h2>
+    <div class="settings-grid">
 
 
-        <form
-            action="{{ url_for('admin.admin') }}"
-            method="POST"
-        >
+        <!-- UPLOAD -->
 
-            <label>
-                Skriv nyhedsbesked:
-            </label>
+        <div class="card">
 
+            <h2>
+                &#128228; Upload nyt medie
+            </h2>
 
-            <input
-                type="text"
-                name="nyhed_tekst"
-                placeholder="Skriv tekst her..."
-                required
+            <form
+                action="{{ url_for('admin.admin') }}"
+                method="POST"
+                enctype="multipart/form-data"
             >
 
+                <label>
+                    V&aelig;lg fil:
+                </label>
 
-            <button
-                class="green"
-                type="submit"
-            >
-                Tilf&oslash;j til ticker
-            </button>
+                <input
+                    type="file"
+                    name="medie_fil"
+                    required
+                >
 
-        </form>
+                <label>
+                    Startdato (valgfri):
+                </label>
 
-    </div>
+                <input
+                    type="date"
+                    name="start_dato"
+                >
 
+                <label>
+                    Udl&oslash;bsdato (valgfri):
+                </label>
 
+                <input
+                    type="date"
+                    name="udloeb_dato"
+                >
 
-    <!-- ====================================================
-         SLIDESHOW
-         ==================================================== -->
+                <button
+                    class="green"
+                    type="submit"
+                >
+                    Upload medie
+                </button>
 
-    <div class="card">
+            </form>
 
-        <h2>
-            &#128444;&#65039; Slideshow hastighed
-        </h2>
-
-
-        <form
-            action="{{ url_for('admin.admin') }}"
-            method="POST"
-        >
-
-            <label>
-                Visningstid for billeder (sekunder):
-            </label>
-
-
-            <input
-                type="number"
-                name="billed_sekunder"
-                value="{{ nuvaerende_sekunder }}"
-                min="1"
-                max="120"
-                required
-            >
+        </div>
 
 
-            <button
-                class="gray"
-                type="submit"
-            >
-                Gem hastighed
-            </button>
+        <!-- BILLEDHASTIGHED -->
 
-        </form>
+        <div class="card">
 
-    </div>
+            <h2>
+                &#9201;&#65039; Billedhastighed
+            </h2>
 
-
-
-    <!-- ====================================================
-         TICKER
-         ==================================================== -->
-
-    <div class="card">
-
-        <h2>
-            &#9201;&#65039; Nyhedsbj&aelig;lke hastighed
-        </h2>
-
-
-        <form
-            action="{{ url_for('admin.admin') }}"
-            method="POST"
-        >
-
-            <label>
-                Animationstid (sekunder):
-            </label>
-
-
-            <input
-                type="number"
-                name="ticker_sekunder"
-                value="{{ nuvaerende_ticker_sekunder }}"
-                min="5"
-                max="300"
-                required
+            <form
+                action="{{ url_for('admin.admin') }}"
+                method="POST"
             >
 
+                <label>
+                    Visningstid pr. billede (sekunder):
+                </label>
 
-            <button
-                class="green"
-                type="submit"
+                <input
+                    type="number"
+                    name="billed_sekunder"
+                    value="{{ nuvaerende_sekunder }}"
+                    min="1"
+                    max="120"
+                    required
+                >
+
+                <button
+                    class="blue"
+                    type="submit"
+                >
+                    Gem billedtid
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- TICKERHASTIGHED -->
+
+        <div class="card">
+
+            <h2>
+                &#128240; Nyhedsbj&aelig;lke hastighed
+            </h2>
+
+            <form
+                action="{{ url_for('admin.admin') }}"
+                method="POST"
             >
-                Gem ticker-hastighed
-            </button>
 
-        </form>
+                <label>
+                    Animationstid (sekunder):
+                </label>
 
-    </div>
+                <input
+                    type="number"
+                    name="ticker_sekunder"
+                    value="{{ nuvaerende_ticker_sekunder }}"
+                    min="5"
+                    max="300"
+                    required
+                >
 
+                <button
+                    class="blue"
+                    type="submit"
+                >
+                    Gem hastighed
+                </button>
 
+            </form>
 
-    <!-- ====================================================
-         VEJR
-         ==================================================== -->
-
-    <div class="card">
-
-        <h2>
-            &#9729;&#65039; Vejr-lokation
-        </h2>
-
-
-        <form
-            action="{{ url_for('admin.admin') }}"
-            method="POST"
-        >
-
-            <label>
-                V&aelig;lg by:
-            </label>
+        </div>
 
 
-            <select name="valgt_by">
+        <!-- RSS NYHEDER -->
 
-                {% for by in byer %}
+        <div class="card">
+
+            <h2>
+                &#128225; Nyheder (RSS)
+            </h2>
+
+            <form
+                action="{{ url_for('admin.admin') }}"
+                method="POST"
+            >
+
+                <label>
+                    RSS Feed URL:
+                </label>
+
+                <input
+                    type="url"
+                    name="rss_url"
+                    value="{{ rss_url }}"
+                    placeholder="https://..."
+                    required
+                >
+
+                <label>
+                    Kilde-navn:
+                </label>
+
+                <input
+                    type="text"
+                    name="rss_label"
+                    value="{{ rss_label }}"
+                    placeholder="F.eks. NYHEDER"
+                >
+
+                <label>
+                    Opdateringsinterval (sekunder):
+                </label>
+
+                <input
+                    type="number"
+                    name="dr_interval_sekunder"
+                    value="{{ dr_interval_sekunder }}"
+                    min="30"
+                    max="3600"
+                    required
+                >
+
+                <label>
+                    Antal nyheder:
+                </label>
+
+                <input
+                    type="number"
+                    name="dr_antal"
+                    value="{{ dr_antal }}"
+                    min="1"
+                    max="20"
+                    required
+                >
+
+                <button
+                    class="blue"
+                    type="submit"
+                >
+                    Gem nyhedsindstillinger
+                </button>
+
+            </form>
+
+            <form
+                action="{{ url_for('admin.admin') }}"
+                method="POST"
+                style="margin-top: 10px;"
+            >
+
+                <input
+                    type="hidden"
+                    name="vis_ticker"
+                    value="{{ '0' if vis_ticker == '1' else '1' }}"
+                >
+
+                <button
+                    type="submit"
+                    class="{{ 'gray' if vis_ticker == '1' else 'green' }}"
+                >
+                    {% if vis_ticker == '1' %}Skjul nyhedsbj&aelig;lke{% else %}Vis nyhedsbj&aelig;lke{% endif %}
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- VEJRBY -->
+
+        <div class="card">
+
+            <h2>
+                &#9925; Vejrby
+            </h2>
+
+            <form
+                action="{{ url_for('admin.admin') }}"
+                method="POST"
+            >
+
+                <label>
+                    V&aelig;lg by:
+                </label>
+
+                <select name="valgt_by">
+
+                    {% for by in byer %}
+
+                        <option
+                            value="{{ by }}"
+                            {% if by == nuvaerende_by %}selected{% endif %}
+                        >
+                            {{ by }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button
+                    class="blue"
+                    type="submit"
+                >
+                    Gem by
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- VINDUESSTOERRELSER -->
+
+        <div class="card">
+
+            <h2>
+                &#128208; Vinduesst&oslash;rrelser
+            </h2>
+
+            <form
+                action="{{ url_for('admin.admin') }}"
+                method="POST"
+            >
+
+                <label>
+                    Sidepanel bredde (px):
+                </label>
+
+                <input
+                    type="number"
+                    name="sidebar_bredde"
+                    value="{{ sidebar_bredde }}"
+                    min="100"
+                    max="800"
+                    required
+                >
+
+                <label>
+                    Nyhedsbj&aelig;lke h&oslash;jde (px):
+                </label>
+
+                <input
+                    type="number"
+                    name="ticker_hoejde"
+                    value="{{ ticker_hoejde }}"
+                    min="30"
+                    max="300"
+                    required
+                >
+
+                <button
+                    class="blue"
+                    type="submit"
+                >
+                    Gem st&oslash;rrelser
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- PROGRAM (SIDEPANEL) -->
+
+        <div class="card">
+
+            <h2>
+                &#128197; Program (Sidepanel)
+            </h2>
+
+            <form
+                action="{{ url_for('admin.admin') }}"
+                method="POST"
+            >
+
+                <label>
+                    Program ID:
+                </label>
+
+                <input
+                    type="text"
+                    name="program_id"
+                    value="{{ program_id }}"
+                    required
+                >
+
+                <label>
+                    Spornavn (tom = alle spor):
+                </label>
+
+                <input
+                    type="text"
+                    name="program_track"
+                    value="{{ program_track }}"
+                    placeholder="F.eks. Hovedprogram"
+                >
+
+                <label>
+                    Visningstype:
+                </label>
+
+                <select name="program_view">
 
                     <option
-                        value="{{ by }}"
-                        {% if by == nuvaerende_by %}
-                            selected
-                        {% endif %}
+                        value="calendar"
+                        {% if program_view == 'calendar' %}selected{% endif %}
                     >
-
-                        {{ by }}
-
+                        Kalendervisning
                     </option>
 
-                {% endfor %}
+                    <option
+                        value="agenda"
+                        {% if program_view == 'agenda' %}selected{% endif %}
+                    >
+                        Listevisning (Agenda)
+                    </option>
 
-            </select>
+                </select>
 
+                <label>
+                    Fra dato (D/M/&Aring;&Aring;&Aring;&Aring;):
+                </label>
 
-            <button
-                class="cyan"
-                type="submit"
-            >
-                Opdater by
-            </button>
+                <input
+                    type="text"
+                    name="program_from"
+                    value="{{ program_from }}"
+                    placeholder="1/7/2026"
+                >
 
-        </form>
+                <label>
+                    Til dato (D/M/&Aring;&Aring;&Aring;&Aring;):
+                </label>
 
-    </div>
+                <input
+                    type="text"
+                    name="program_to"
+                    value="{{ program_to }}"
+                    placeholder="30/7/2026"
+                >
 
+                <label>
+                    Program h&oslash;jde (px):
+                </label>
 
+                <input
+                    type="number"
+                    name="program_height"
+                    value="{{ program_height }}"
+                    min="300"
+                    max="1500"
+                    required
+                >
 
-    <!-- ====================================================
-         RSS NYHEDER
-         ==================================================== -->
+                <button
+                    class="blue"
+                    type="submit"
+                >
+                    Gem program
+                </button>
 
-    <div class="card">
+            </form>
 
-        <h2>
-            &#128240; Nyheder (RSS)
-        </h2>
-
-
-        <form
-            action="{{ url_for('admin.admin') }}"
-            method="POST"
-        >
-
-            <label>
-                RSS Feed URL:
-            </label>
-
-
-            <input
-                type="url"
-                name="rss_url"
-                value="{{ rss_url }}"
-                placeholder="https://..."
-                required
-            >
-
-
-            <label>
-                Kilde-navn (foran nyheder):
-            </label>
-
-
-            <input
-                type="text"
-                name="rss_label"
-                value="{{ rss_label }}"
-                placeholder="F.eks. DR NYHEDER"
-            >
-
-
-            <label>
-                Opdateringsinterval (sekunder):
-            </label>
-
-
-            <input
-                type="number"
-                name="dr_interval_sekunder"
-                value="{{ dr_interval_sekunder }}"
-                min="30"
-                max="3600"
-                required
+            <form
+                action="{{ url_for('admin.admin') }}"
+                method="POST"
+                style="margin-top: 10px;"
             >
 
+                <input
+                    type="hidden"
+                    name="vis_program"
+                    value="{{ '0' if vis_program == '1' else '1' }}"
+                >
 
-            <label>
-                Antal nyheder der vises:
-            </label>
+                <button
+                    type="submit"
+                    class="{{ 'gray' if vis_program == '1' else 'green' }}"
+                >
+                    {% if vis_program == '1' %}Skjul program{% else %}Vis program{% endif %}
+                </button>
 
-
-            <input
-                type="number"
-                name="dr_antal"
-                value="{{ dr_antal }}"
-                min="1"
-                max="20"
-                required
-            >
-
-
-            <button
-                class="purple"
-                type="submit"
-            >
-                Gem nyhedsindstillinger
-            </button>
-
-        </form>
-
-
-        <form
-            action="{{ url_for('admin.admin') }}"
-            method="POST"
-            style="margin-top: 10px;"
-        >
-            <input
-                type="hidden"
-                name="vis_ticker"
-                value="{{ '0' if vis_ticker == '1' else '1' }}"
-            >
-
-            <button
-                type="submit"
-                class="{{ 'gray' if vis_ticker == '1' else 'green' }}"
-            >
-                {{ 'Skjul nyhedsbj&aelig;lke' | safe if vis_ticker == '1' else 'Vis nyhedsbj&aelig;lke' | safe }}
-            </button>
-        </form>
-
-
-        <div class="hint">
-
-            Nyheder hentes automatisk fra det valgte RSS-link.
+            </form>
 
         </div>
 
-    </div>
 
+        <!-- LAGERPLADS -->
 
+        <div class="card">
 
-    <!-- ====================================================
-         VINDUESSTOERRELSER
-         ==================================================== -->
+            <h2>
+                &#128190; Lagerplads
+            </h2>
 
-    <div class="card">
+            <div class="storage-bar">
 
-        <h2>
-            &#128208; Vinduesst&oslash;rrelser
-        </h2>
+                <div
+                    class="storage-fill"
+                    style="width: {{ disk_used_percent }}%;"
+                ></div>
 
+            </div>
 
-        <form
-            action="{{ url_for('admin.admin') }}"
-            method="POST"
-        >
+            <div class="storage-info">
 
-            <label>
-                Sidepanel bredde (px):
-            </label>
+                <div>
+                    Brugt: <strong>{{ disk_used_gb }} GB</strong> ({{ disk_used_percent }}%)
+                </div>
 
+                <div>
+                    Ledig: <strong>{{ disk_free_gb }} GB</strong>
+                </div>
 
-            <input
-                type="number"
-                name="sidebar_bredde"
-                value="{{ sidebar_bredde }}"
-                min="100"
-                max="800"
-                required
-            >
+                <div>
+                    Total: <strong>{{ disk_total_gb }} GB</strong>
+                </div>
 
-
-            <label>
-                Nyhedsbj&aelig;lke h&oslash;jde (px):
-            </label>
-
-
-            <input
-                type="number"
-                name="ticker_hoejde"
-                value="{{ ticker_hoejde }}"
-                min="30"
-                max="300"
-                required
-            >
-
-
-            <button
-                class="orange"
-                type="submit"
-            >
-                Gem st&oslash;rrelser
-            </button>
-
-        </form>
-
-
-        <div class="hint">
-
-            Standard: 200 px bredde og 60 px h&oslash;jde.
+            </div>
 
         </div>
 
-    </div>
-
-
-
-    <!-- ====================================================
-         PROGRAM (SIDEPANEL)
-         ==================================================== -->
-
-    <div class="card">
-
-        <h2>
-            &#128197; Program (Sidepanel)
-        </h2>
-
-
-        <form
-            action="{{ url_for('admin.admin') }}"
-            method="POST"
-        >
-
-            <label>
-                Program ID:
-            </label>
-
-
-            <input
-                type="text"
-                name="program_id"
-                value="{{ program_id }}"
-                required
-            >
-
-
-            <label>
-                Spornavn (tom = alle spor):
-            </label>
-
-
-            <input
-                type="text"
-                name="program_track"
-                value="{{ program_track }}"
-                placeholder="F.eks. Hovedprogram"
-            >
-
-
-            <label>
-                Visningstype:
-            </label>
-
-
-            <select name="program_view">
-
-                <option
-                    value="calendar"
-                    {% if program_view == 'calendar' %}
-                        selected
-                    {% endif %}
-                >
-                    Kalendervisning
-                </option>
-
-                <option
-                    value="agenda"
-                    {% if program_view == 'agenda' %}
-                        selected
-                    {% endif %}
-                >
-                    Listevisning (Agenda)
-                </option>
-
-            </select>
-
-
-            <label>
-                Fra dato (D/M/&Aring;&Aring;&Aring;&Aring;):
-            </label>
-
-
-            <input
-                type="text"
-                name="program_from"
-                value="{{ program_from }}"
-                placeholder="1/7/2026"
-            >
-
-
-            <label>
-                Til dato (D/M/&Aring;&Aring;&Aring;&Aring;):
-            </label>
-
-
-            <input
-                type="text"
-                name="program_to"
-                value="{{ program_to }}"
-                placeholder="30/7/2026"
-            >
-
-
-            <button
-                class="blue"
-                type="submit"
-            >
-                Gem program
-            </button>
-
-        </form>
-
-
-        <form
-            action="{{ url_for('admin.admin') }}"
-            method="POST"
-            style="margin-top: 10px;"
-        >
-            <input
-                type="hidden"
-                name="vis_program"
-                value="{{ '0' if vis_program == '1' else '1' }}"
-            >
-
-            <button
-                type="submit"
-                class="{{ 'gray' if vis_program == '1' else 'green' }}"
-            >
-                {{ 'Skjul program' if vis_program == '1' else 'Vis program' }}
-            </button>
-        </form>
 
     </div>
-
-
-</div>
-
-
-
-<!-- ========================================================
-     LAGERPLADS
-     ========================================================= -->
-
-<div class="card storage">
-
-    <h2>
-        &#128190; Lagerplads
-    </h2>
-
-
-    <div class="storage-title">
-
-        {{ disk_free_gb }} GB ledig
-
-    </div>
-
-
-    <div class="progress">
-
-        <div
-            class="progress-bar"
-            style="width: {{ disk_used_percent }}%;"
-        ></div>
-
-    </div>
-
-
-    <div class="storage-info">
-
-        {{ disk_used_gb }} GB brugt
-        af {{ disk_total_gb }} GB
-
-        &bull; {{ disk_used_percent }}%
-        af disken er brugt.
-
-    </div>
-
-</div>
-
-
-
-<!-- ========================================================
-     CONTENT
-     ========================================================= -->
-
-<div class="content-grid">
 
 
     <!-- ====================================================
          LOKALE NYHEDER
          ==================================================== -->
 
-    <div class="card">
+    <div class="section">
 
         <h2>
-            &#128240; Rullende nyheder (lokale)
+            &#128226; Lokale nyheder i nyhedsbj&aelig;lken
         </h2>
 
+        <form
+            class="news-form"
+            action="{{ url_for('admin.admin') }}"
+            method="POST"
+        >
 
-        <div class="table-wrap">
+            <input
+                type="text"
+                name="nyhed_tekst"
+                placeholder="Skriv nyhedstekst her..."
+                required
+            >
 
-            <table>
+            <button
+                class="green"
+                type="submit"
+            >
+                Tilf&oslash;j nyhed
+            </button>
 
-                <tr>
+        </form>
 
-                    <th>#</th>
-
-                    <th>
-                        Tekstbesked
-                    </th>
-
-                    <th>
-                        Handling
-                    </th>
-
-                </tr>
-
-
-                {% for nyhed in nyheder %}
-
-                <tr>
-
-                    <td>
-                        {{ loop.index }}
-                    </td>
-
-
-                    <td>
-                        {{ nyhed.tekst }}
-                    </td>
-
-
-                    <td>
-
-                        <a
-                            class="delete"
-                            href="{{ url_for('admin.slet_nyhed', id=nyhed.id) }}"
-                            onclick="return confirm('Vil du slette denne nyhed?')"
-                        >
-                            Slet
-                        </a>
-
-                    </td>
-
-                </tr>
-
-
-                {% else %}
-
-                <tr>
-
-                    <td colspan="3">
-
-                        Ingen lokale nyheder.
-
-                    </td>
-
-                </tr>
-
-                {% endfor %}
-
-            </table>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- ====================================================
-         MEDIER
-         ==================================================== -->
-
-    <div class="card">
-
-        <h2>
-            &#128444;&#65039; Nuv&aelig;rende medier
-        </h2>
-
-
-        <div class="table-wrap">
+        {% if nyheder %}
 
             <table>
 
                 <thead>
 
                     <tr>
-
-                        <th>
-                            Preview
-                        </th>
-
-                        <th>
-                            Filnavn
-                        </th>
-
-                        <th>
-                            Status
-                        </th>
-
-                        <th>
-                            Startdato
-                        </th>
-
-                        <th>
-                            Slutdato
-                        </th>
-
-                        <th>
-                            Gem
-                        </th>
-
-                        <th>
-                            Vis
-                        </th>
-
-                        <th>
-                            Handling
-                        </th>
-
+                        <th>ID</th>
+                        <th>Tekst</th>
+                        <th>Handling</th>
                     </tr>
 
                 </thead>
 
-
                 <tbody>
 
+                    {% for nyhed in nyheder %}
 
-                {% for medie in medier %}
+                        <tr>
 
-                    {% set startdato = medie.start_dato or '' %}
-                    {% set udloebsdato = medie.udloebs_dato or '' %}
+                            <td>{{ nyhed['id'] }}</td>
 
-                    {% set udloebet = (
-                        udloebsdato
-                        and udloebsdato < current_date
-                    ) %}
+                            <td>{{ nyhed['tekst'] }}</td>
 
-                    {% set starter_senere = (
-                        startdato
-                        and startdato > current_date
-                    ) %}
+                            <td>
 
-                    <tr>
-
-
-                        <!-- PREVIEW -->
-
-                        <td>
-
-                            {% if medie.filnavn.lower().endswith(
-                                ('.mp4', '.webm', '.mov')
-                            ) %}
-
-                                <video
-                                    src="{{ url_for(
-                                        'admin.uploaded_file',
-                                        filename=medie.filnavn
-                                    ) }}"
-                                    class="preview"
-                                    muted
-                                    autoplay
-                                    loop
-                                    playsinline
-                                ></video>
-
-                            {% else %}
-
-                                <img
-                                    src="{{ url_for(
-                                        'admin.uploaded_file',
-                                        filename=medie.filnavn
-                                    ) }}"
-                                    class="preview"
-                                    alt="{{ medie.filnavn }}"
+                                <a
+                                    class="delete-btn"
+                                    href="{{ url_for('admin.slet_nyhed', id=nyhed['id']) }}"
+                                    onclick="return confirm('Slet denne nyhed?')"
                                 >
+                                    Slet
+                                </a>
 
-                            {% endif %}
+                            </td>
 
-                        </td>
+                        </tr>
 
-
-
-                        <!-- FILNAVN -->
-
-                        <td>
-
-                            {{ medie.filnavn }}
-
-                        </td>
-
-
-
-                        <!-- STATUS -->
-
-                        <td>
-
-                            {% if udloebet %}
-
-                                <span class="status status-expired">
-                                    Udl&oslash;bet
-                                </span>
-
-                            {% elif starter_senere %}
-
-                                <span class="status status-future">
-                                    Starter senere
-                                </span>
-
-                            {% elif medie.aktiv == 1 %}
-
-                                <span class="status status-active">
-                                    Aktiv
-                                </span>
-
-                            {% else %}
-
-                                <span class="status status-inactive">
-                                    Inaktiv
-                                </span>
-
-                            {% endif %}
-
-                        </td>
-
-
-
-                        <!-- STARTDATO -->
-
-                        <td>
-
-                            <input
-                                type="date"
-                                name="start_dato"
-                                value="{{ startdato }}"
-                                form="dateform{{ medie.id }}"
-                            >
-
-                        </td>
-
-
-
-                        <!-- UDLOEBSDATO -->
-
-                        <td>
-
-                            <input
-                                type="date"
-                                name="udloebs_dato"
-                                value="{{ udloebsdato }}"
-                                form="dateform{{ medie.id }}"
-                            >
-
-                        </td>
-
-
-
-                        <!-- GEM DATOER -->
-
-                        <td>
-
-                            <form
-                                id="dateform{{ medie.id }}"
-                                action="{{ url_for(
-                                    'admin.aendre_datoer',
-                                    id=medie.id
-                                ) }}"
-                                method="POST"
-                            >
-
-                                <button
-                                    type="submit"
-                                    class="save-button"
-                                >
-                                    Gem
-                                </button>
-
-                            </form>
-
-                        </td>
-
-
-
-                        <!-- AKTIV / INAKTIV -->
-
-                        <td>
-
-                            <input
-                                class="switch"
-                                type="checkbox"
-                                data-id="{{ medie.id }}"
-
-                                {% if medie.aktiv == 1 %}
-                                    checked
-                                {% endif %}
-
-                                {% if udloebet %}
-                                    disabled
-                                    title="Mediet er udl&oslash;bet"
-                                {% elif starter_senere %}
-                                    title="Mediet starter {{ startdato }}"
-                                {% endif %}
-
-                                onchange="opdaterStatus(this)"
-                            >
-
-                        </td>
-
-
-
-                        <!-- SLET -->
-
-                        <td>
-
-                            <a
-                                class="delete"
-                                href="{{ url_for(
-                                    'admin.slet',
-                                    id=medie.id
-                                ) }}"
-                                onclick="return confirm(
-                                    'Vil du slette filen {{ medie.filnavn }}?'
-                                )"
-                            >
-                                Slet
-                            </a>
-
-                        </td>
-
-
-                    </tr>
-
-
-                {% else %}
-
-                    <tr>
-
-                        <td colspan="8">
-
-                            Ingen medier uploadet.
-
-                        </td>
-
-                    </tr>
-
-                {% endfor %}
-
+                    {% endfor %}
 
                 </tbody>
 
             </table>
 
-        </div>
+        {% endif %}
 
     </div>
 
 
-</div>
+    <!-- ====================================================
+         MEDIEOVERSIGT
+         ==================================================== -->
+
+    <div class="section">
+
+        <h2>
+            &#127916; Uploadede medier
+        </h2>
+
+        {% if medier %}
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Preview</th>
+                        <th>Filnavn</th>
+                        <th>Status</th>
+                        <th>Datoer</th>
+                        <th>Aktiv</th>
+                        <th>Slet</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for medie in medier %}
+
+                        <tr>
+
+                            <td>
+
+                                {% if medie['filnavn'].lower().endswith(('.mp4', '.webm', '.mov')) %}
+
+                                    <video
+                                        class="preview"
+                                        src="{{ url_for('admin.uploaded_file', filename=medie['filnavn']) }}"
+                                        muted
+                                    ></video>
+
+                                {% else %}
+
+                                    <img
+                                        class="preview"
+                                        src="{{ url_for('admin.uploaded_file', filename=medie['filnavn']) }}"
+                                        alt="Preview"
+                                    >
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ medie['filnavn'] }}
+                            </td>
+
+                            <td>
+
+                                {% if medie['udloebs_dato'] and medie['udloebs_dato'] < current_date %}
+
+                                    <span class="badge badge-expired">
+                                        Udl&oslash;bet
+                                    </span>
+
+                                {% elif medie['aktiv'] == 0 %}
+
+                                    <span class="badge badge-inactive">
+                                        Inaktiv
+                                    </span>
+
+                                {% elif medie['start_dato'] and medie['start_dato'] > current_date %}
+
+                                    <span class="badge badge-scheduled">
+                                        Planlagt
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge badge-active">
+                                        Aktiv
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <form
+                                    class="date-form"
+                                    action="{{ url_for('admin.aendre_datoer', id=medie['id']) }}"
+                                    method="POST"
+                                >
+
+                                    <input
+                                        type="date"
+                                        name="start_dato"
+                                        value="{{ medie['start_dato'] or '' }}"
+                                    >
+
+                                    <input
+                                        type="date"
+                                        name="udloebs_dato"
+                                        value="{{ medie['udloebs_dato'] or '' }}"
+                                    >
+
+                                    <button
+                                        class="blue"
+                                        type="submit"
+                                    >
+                                        Gem datoer
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                            <td>
+
+                                <label class="switch">
+
+                                    <input
+                                        type="checkbox"
+                                        onchange="skiftStatus({{ medie['id'] }}, this.checked)"
+                                        {% if medie['aktiv'] == 1 %}checked{% endif %}
+                                    >
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </td>
+
+                            <td>
+
+                                <a
+                                    class="delete-btn"
+                                    href="{{ url_for('admin.slet', id=medie['id']) }}"
+                                    onclick="return confirm('Vil du slette dette medie?')"
+                                >
+                                    Slet
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        {% else %}
+
+            <p>Ingen medier uploadet endnu.</p>
+
+        {% endif %}
+
+    </div>
 
 
+    <script>
 
-<!-- ========================================================
-     STATUS JAVASCRIPT
-     ========================================================= -->
+        async function skiftStatus(id, aktiv) {
 
-<script>
+            try {
 
-async function opdaterStatus(checkbox) {
+                const response = await fetch(
+                    `/skift-status/${id}`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            aktiv: aktiv
+                        })
+                    }
+                );
 
-    const id = checkbox.dataset.id;
+                const data = await response.json();
 
+                if (!data.success) {
 
-    if (checkbox.disabled) {
+                    alert(data.error || "Kunne ikke opdatere status");
+                    location.reload();
 
-        return;
+                } else {
 
-    }
+                    location.reload();
 
+                }
 
-    try {
+            } catch (err) {
 
-        const response = await fetch(
-            `/skift-status/${id}`,
-            {
-                method: "POST",
+                alert("Netvaerksfejl ved opdatering");
+                location.reload();
 
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-                    aktiv: checkbox.checked
-                })
             }
-        );
-
-
-        const data =
-            await response.json();
-
-
-        if (!response.ok) {
-
-            throw new Error(
-                data.error ||
-                "Kunne ikke \u00e6ndre status"
-            );
 
         }
 
-
-        location.reload();
-
-
-    } catch (error) {
-
-        console.error(error);
-
-
-        checkbox.checked =
-            !checkbox.checked;
-
-
-        alert(
-            error.message ||
-            "Kunne ikke \u00e6ndre mediestatus."
-        );
-
-    }
-
-}
-
-</script>
+    </script>
 
 
 </body>
