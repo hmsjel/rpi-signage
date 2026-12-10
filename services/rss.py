@@ -42,6 +42,10 @@ def hent_dr_nyheder():
     conn = get_db_connection()
 
     try:
+        vis_rss = str(get_indstilling(conn, "vis_rss", "1"))
+        if vis_rss == "0":
+            return []
+
         antal = get_dr_antal(conn)
         interval = get_dr_interval_sekunder(conn)
         rss_url = get_indstilling(conn, "rss_url", DR_RSS_URL)

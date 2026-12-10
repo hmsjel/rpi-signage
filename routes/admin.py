@@ -342,6 +342,27 @@ def admin():
                 conn.commit()
 
             # ------------------------------------------------
+            # SLAA RSS TIL / FRA
+            # ------------------------------------------------
+
+            elif "vis_rss" in request.form:
+
+                val = (
+                    "1"
+                    if request.form.get("vis_rss") == "1"
+                    else "0"
+                )
+
+                set_indstilling(
+                    conn,
+                    "vis_rss",
+                    val
+                )
+
+                conn.commit()
+                reset_news_cache()
+
+            # ------------------------------------------------
             # VINDUESSTOERRELSER
             # ------------------------------------------------
 
@@ -613,6 +634,14 @@ def admin():
             )
         )
 
+        vis_rss = (
+            get_indstilling(
+                conn,
+                "vis_rss",
+                "1"
+            )
+        )
+
         rss_url = (
             get_indstilling(
                 conn,
@@ -767,6 +796,10 @@ def admin():
 
         vis_ticker=(
             str(vis_ticker)
+        ),
+
+        vis_rss=(
+            str(vis_rss)
         ),
 
         rss_url=(

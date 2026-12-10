@@ -521,7 +521,7 @@
                 action="{{ url_for('admin.reboot_system') }}"
                 method="POST"
                 style="margin: 0;"
-                onsubmit="return confirm('Er du sikker på, at du vil genstarte hele Raspberry Pi-skærmen?')"
+                onsubmit="return confirm('Er du sikker p\u00e5, at du vil genstarte hele Raspberry Pi-sk\u00e6rmen?')"
             >
                 <button
                     type="submit"
@@ -747,6 +747,27 @@
                     type="submit"
                 >
                     Gem nyhedsindstillinger
+                </button>
+
+            </form>
+
+            <form
+                action="{{ url_for('admin.admin') }}"
+                method="POST"
+                style="margin-top: 10px;"
+            >
+
+                <input
+                    type="hidden"
+                    name="vis_rss"
+                    value="{{ '0' if vis_rss == '1' else '1' }}"
+                >
+
+                <button
+                    type="submit"
+                    class="{{ 'gray' if vis_rss == '1' else 'green' }}"
+                >
+                    {% if vis_rss == '1' %}Kun egne nyheder (Sl&aring; RSS fra){% else %}Sl&aring; RSS-nyheder til{% endif %}
                 </button>
 
             </form>
