@@ -4,6 +4,11 @@
     box-sizing: border-box;
 }
 
+:root {
+    --sidebar-width: 200px;
+    --ticker-height: 60px;
+}
+
 
 /* ============================================================
    BODY
@@ -24,7 +29,7 @@ body {
 
 
 /* ============================================================
-   MEDIEOMRÃ…DE
+   MEDIEOMRÅDE
    ============================================================ */
 
 .media-container {
@@ -33,7 +38,7 @@ body {
 
     flex: 1;
 
-    height: calc(100vh - 60px);
+    height: calc(100vh - var(--ticker-height));
 
     background: #000;
 
@@ -96,15 +101,14 @@ body {
 
 .sidebar {
 
-    width: 200px;
+    width: var(--sidebar-width);
 
     height:
-        calc(100vh - 60px);
+        calc(100vh - var(--ticker-height));
 
-    background: #111;
+    background: #000;
 
-    border-left:
-        1px solid #222;
+    border-left: none;
 
     display: flex;
 
@@ -117,9 +121,7 @@ body {
 
     text-align: center;
 
-    box-shadow:
-        -5px 0 20px
-        rgba(0, 0, 0, 0.5);
+    box-shadow: none;
 }
 
 
@@ -129,12 +131,12 @@ body {
 
 .clock-section {
 
-    margin-bottom: 5px;
+    margin-bottom: 1px;
 
     border-bottom:
         1px solid #222;
 
-    padding-bottom: 20px;
+    padding-bottom: 1px;
 
     width: 100%;
 
@@ -161,17 +163,17 @@ body {
 }
 
 
-/* KLOKKESLÃ†T */
+/* KLOKKESLÆT */
 
 #time {
 
-    font-size: 38px;
+    font-size: 30px;
 
     font-weight: bold;
 
     color: #fff;
 
-    margin-top: 5px;
+    margin-top: 1px;
 }
 
 
@@ -220,9 +222,9 @@ body {
 
 .weather {
 
-    margin-top: 20px;
+    margin-top: 0px;
 
-    padding-top: 20px;
+    padding-top: 0px;
 
     width: 100%;
 
@@ -238,9 +240,9 @@ body {
 
 #weather-icon {
 
-    font-size: 48px;
+    font-size: 30px;
 
-    margin-bottom: 10px;
+    margin-bottom: 1px;
 }
 
 
@@ -262,7 +264,7 @@ body {
 
     color: #aaa;
 
-    margin-bottom: 5px;
+    margin-bottom: 3px;
 }
 
 
@@ -270,7 +272,7 @@ body {
 
 #weather-temp {
 
-    font-size: 42px;
+    font-size: 30px;
 
     font-weight: bold;
 }
@@ -292,7 +294,32 @@ body {
 
 
 /* ============================================================
-   NYHEDSBJÃ†LKE
+   PROGRAM UNDER VEJR
+   ============================================================ */
+
+.program-section {
+    margin-top: 20px;
+    padding-top: 0;
+    border-top: 1px solid #222;
+    width: calc(100% + 40px);
+    margin-left: -20px;
+    margin-right: -20px;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.program-section iframe {
+    width: 100%;
+    height: calc(100% + 48px);
+    margin-top: -48px;
+    border: none;
+    display: block;
+}
+
+
+/* ============================================================
+   NYHEDSBJÆLKE
    ============================================================ */
 
 .ticker-wrap {
@@ -304,10 +331,9 @@ body {
 
     width: 100vw;
 
-    height: 60px;
+    height: var(--ticker-height);
 
-    background:
-        rgba(0, 0, 0, 0.95);
+    background: #000;
 
     border-top:
         3px solid #e60000;

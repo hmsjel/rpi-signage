@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from flask import (
     Blueprint,
     render_template,
@@ -8,6 +9,7 @@ from datetime import datetime
 from database.db import get_db_connection
 
 from database.settings import (
+    get_indstilling,
     get_billed_sekunder,
     get_ticker_sekunder,
     get_dr_interval_sekunder,
@@ -79,6 +81,46 @@ def skaerm():
             get_dr_antal(conn)
         )
 
+        sidebar_bredde = (
+            get_indstilling(
+                conn,
+                "sidebar_bredde",
+                200
+            )
+        )
+
+        ticker_hoejde = (
+            get_indstilling(
+                conn,
+                "ticker_hoejde",
+                60
+            )
+        )
+
+        vis_ticker = (
+            get_indstilling(
+                conn,
+                "vis_ticker",
+                "1"
+            )
+        )
+
+        program_url = (
+            get_indstilling(
+                conn,
+                "program_url",
+                "https://appadmin.purposeit.dk/program?id=36&columnWidth=200&height=800&trackName=Hovedprogram&allowToChangeProgramView=false&defaultProgramView=calendar&buttonColor=1632a8&buttonIconColor=white&includeCollectiveTrack=true&fromdate=1/7/2026&todate=30/7/2026"
+            )
+        )
+
+        vis_program = (
+            get_indstilling(
+                conn,
+                "vis_program",
+                "1"
+            )
+        )
+
     finally:
         conn.close()
 
@@ -89,7 +131,7 @@ def skaerm():
 
         nyheder=lokale_nyheder,
 
-        temp="--°C",
+        temp="--\u00b0C",
 
         beskrivelse="Henter vejr...",
 
@@ -104,6 +146,16 @@ def skaerm():
         ),
 
         dr_antal=dr_antal,
+
+        sidebar_bredde=sidebar_bredde,
+
+        ticker_hoejde=ticker_hoejde,
+
+        vis_ticker=str(vis_ticker),
+
+        program_url=program_url,
+
+        vis_program=str(vis_program),
 
         ikon="cloud-sun"
     )

@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from flask import (
     Blueprint,
     jsonify,
@@ -8,6 +9,7 @@ from datetime import datetime
 from database.db import get_db_connection
 
 from database.settings import (
+    get_indstilling,
     get_ticker_sekunder,
     get_billed_sekunder,
     get_dr_interval_sekunder,
@@ -30,6 +32,7 @@ api_bp = Blueprint(
     "api",
     __name__
 )
+
 
 @api_bp.route("/hent-nyheder")
 def hent_nyheder():
@@ -57,6 +60,7 @@ def hent_nyheder():
         dr_interval_sekunder=dr_interval,
         dr_antal=dr_antal
     )
+
 
 @api_bp.route("/hent-aktive-medier")
 def hent_aktive_medier():
@@ -93,6 +97,46 @@ def hent_aktive_medier():
             get_billed_sekunder(conn)
         )
 
+        sidebar_bredde = (
+            get_indstilling(
+                conn,
+                "sidebar_bredde",
+                200
+            )
+        )
+
+        ticker_hoejde = (
+            get_indstilling(
+                conn,
+                "ticker_hoejde",
+                60
+            )
+        )
+
+        vis_ticker = (
+            get_indstilling(
+                conn,
+                "vis_ticker",
+                "1"
+            )
+        )
+
+        program_url = (
+            get_indstilling(
+                conn,
+                "program_url",
+                "https://appadmin.purposeit.dk/program?id=36&columnWidth=200&height=800&trackName=Hovedprogram&allowToChangeProgramView=false&defaultProgramView=calendar&buttonColor=1632a8&buttonIconColor=white&includeCollectiveTrack=true&fromdate=1/7/2026&todate=30/7/2026"
+            )
+        )
+
+        vis_program = (
+            get_indstilling(
+                conn,
+                "vis_program",
+                "1"
+            )
+        )
+
     finally:
         conn.close()
 
@@ -101,8 +145,14 @@ def hent_aktive_medier():
             medie["filnavn"]
             for medie in medier
         ],
-        sekunder=sekunder
+        sekunder=sekunder,
+        sidebar_bredde=int(sidebar_bredde),
+        ticker_hoejde=int(ticker_hoejde),
+        vis_ticker=str(vis_ticker),
+        program_url=program_url,
+        vis_program=str(vis_program)
     )
+
 
 @api_bp.route("/hent-ticker-indstillinger")
 def hent_ticker_indstillinger():
@@ -122,6 +172,7 @@ def hent_ticker_indstillinger():
         ticker_sekunder=sekunder
     )
 
+
 @api_bp.route("/hent-vejr")
 def hent_vejr_api():
 
@@ -135,4 +186,3 @@ def hent_vejr_api():
         beskrivelse=beskrivelse,
         ikon=ikon
     )
-

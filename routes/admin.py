@@ -1,4 +1,6 @@
+# -*- coding: utf-8 -*-
 import os
+import subprocess
 import shutil
 import uuid
 
@@ -41,6 +43,7 @@ from services.rss import (
 from config import (
     VEJR_BY,
     BASE_DIR,
+    DR_RSS_URL,
 )
 
 
@@ -51,17 +54,10 @@ admin_bp = Blueprint(
 
 
 # ============================================================
-# AUTOMATISK UDLØB
+# AUTOMATISK UDLOEB
 # ============================================================
 
 def opdater_udloebne_medier(conn):
-    """
-    Deaktiverer automatisk medier, hvor udløbsdatoen
-    er overskredet.
-
-    Et medie med udløbsdato i dag er stadig aktivt.
-    """
-
     i_dag = date.today().isoformat()
 
     conn.execute(
@@ -118,7 +114,7 @@ def admin():
             "lat": "56.1952",
             "lon": "10.6831"
         },
-        "København": {
+        "K\u00f8benhavn": {
             "lat": "55.6761",
             "lon": "12.5683"
         },
@@ -135,10 +131,6 @@ def admin():
     conn = get_db_connection()
 
     try:
-
-        # ----------------------------------------------------
-        # AUTOMATISK DEAKTIVERING AF UDLØBNE MEDIER
-        # ----------------------------------------------------
 
         opdater_udloebne_medier(conn)
 
@@ -193,10 +185,6 @@ def admin():
                     ""
                 ).strip()
 
-                # --------------------------------------------
-                # Kontroller fil
-                # --------------------------------------------
-
                 if (
                     fil
                     and fil.filename
@@ -204,10 +192,6 @@ def admin():
                         fil.filename
                     )
                 ):
-
-                    # ----------------------------------------
-                    # SIKKERT FILNAVN
-                    # ----------------------------------------
 
                     original_filnavn = (
                         secure_filename(
@@ -221,16 +205,6 @@ def admin():
                                 "admin.admin"
                             )
                         )
-
-                    # ----------------------------------------
-                    # Lav unikt filnavn
-                    #
-                    # Eksempel:
-                    # billede.jpg
-                    #
-                    # bliver til:
-                    # billede_a8f31c.jpg
-                    # ----------------------------------------
 
                     filnavn, filendelse = os.path.splitext(
                         original_filnavn
@@ -255,21 +229,7 @@ def admin():
                         filnavn
                     )
 
-                    # ----------------------------------------
-                    # Gem fil
-                    # ----------------------------------------
-
                     fil.save(filsti)
-
-                    # ----------------------------------------
-                    # Nyt medie er aktivt som udgangspunkt
-                    #
-                    # Hvis udløbsdato allerede er overskredet,
-                    # sættes det til inaktivt.
-                    #
-                    # Startdato håndteres af skærmens
-                    # SQL-filter.
-                    # ----------------------------------------
 
                     aktiv = 1
 
@@ -280,10 +240,6 @@ def admin():
                             < date.today().isoformat()
                         ):
                             aktiv = 0
-
-                    # ----------------------------------------
-                    # Gem i database
-                    # ----------------------------------------
 
                     conn.execute(
                         """
@@ -366,7 +322,118 @@ def admin():
                     pass
 
             # ------------------------------------------------
-            # DR NYHEDER
+            # SKJUL / VIS NYHEDSBJAELKE
+            # ------------------------------------------------
+
+            elif "vis_ticker" in request.form:
+
+                val = (
+                    "1"
+                    if request.form.get("vis_ticker") == "1"
+                    else "0"
+                )
+
+                set_indstilling(
+                    conn,
+                    "vis_ticker",
+                    val
+                )
+
+                conn.commit()
+
+            # ------------------------------------------------
+            # VINDUESSTOERRELSER
+            # ------------------------------------------------
+
+            elif "sidebar_bredde" in request.form:
+
+                try:
+
+                    s_bredde = int(
+                        request.form[
+                            "sidebar_bredde"
+                        ]
+                    )
+
+                    t_hoejde = int(
+                        request.form[
+                            "ticker_hoejde"
+                        ]
+                    )
+
+                    if 100 <= s_bredde <= 800:
+
+                        set_indstilling(
+                            conn,
+                            "sidebar_bredde",
+                            s_bredde
+                        )
+
+                    if 30 <= t_hoejde <= 300:
+
+                        set_indstilling(
+                            conn,
+                            "ticker_hoejde",
+                            t_hoejde
+                        )
+
+                    conn.commit()
+
+                except (
+                    ValueError,
+                    TypeError,
+                    KeyError,
+                ):
+                    pass
+
+            # ------------------------------------------------
+            # PROGRAM (SIDEPANEL)
+            # ------------------------------------------------
+
+            elif "program_id" in request.form:
+
+                p_id = request.form.get("program_id", "36").strip()
+                p_track = request.form.get("program_track", "").strip()
+                p_view = request.form.get("program_view", "calendar").strip()
+                p_from = request.form.get("program_from", "").strip()
+                p_to = request.form.get("program_to", "").strip()
+
+                set_indstilling(conn, "program_id", p_id)
+                set_indstilling(conn, "program_track", p_track)
+                set_indstilling(conn, "program_view", p_view)
+                set_indstilling(conn, "program_from", p_from)
+                set_indstilling(conn, "program_to", p_to)
+
+                s_bredde = get_indstilling(conn, "sidebar_bredde", 200)
+                url_dele = [
+                    f"id={p_id}",
+                    f"columnWidth={s_bredde}",
+                    "height=800",
+                    "allowToChangeProgramView=false",
+                    f"defaultProgramView={p_view}",
+                    "buttonColor=1632a8",
+                    "buttonIconColor=white",
+                    "includeCollectiveTrack=true",
+                ]
+                if p_track:
+                    url_dele.append(f"trackName={p_track}")
+                if p_from:
+                    url_dele.append(f"fromdate={p_from}")
+                if p_to:
+                    url_dele.append(f"todate={p_to}")
+
+                fuld_url = "https://appadmin.purposeit.dk/program?" + "&".join(url_dele)
+                set_indstilling(conn, "program_url", fuld_url)
+                conn.commit()
+
+            elif "vis_program" in request.form:
+
+                val = "1" if request.form.get("vis_program") == "1" else "0"
+                set_indstilling(conn, "vis_program", val)
+                conn.commit()
+
+            # ------------------------------------------------
+            # RSS NYHEDER
             # ------------------------------------------------
 
             elif (
@@ -388,9 +455,28 @@ def admin():
                         ]
                     )
 
-                    # ----------------------------------------
-                    # Interval
-                    # ----------------------------------------
+                    rss_url = request.form.get(
+                        "rss_url",
+                        ""
+                    ).strip()
+
+                    rss_label = request.form.get(
+                        "rss_label",
+                        ""
+                    ).strip()
+
+                    if rss_url:
+                        set_indstilling(
+                            conn,
+                            "rss_url",
+                            rss_url
+                        )
+
+                    set_indstilling(
+                        conn,
+                        "rss_label",
+                        rss_label
+                    )
 
                     if 30 <= interval <= 3600:
 
@@ -399,10 +485,6 @@ def admin():
                             "dr_interval_sekunder",
                             interval
                         )
-
-                    # ----------------------------------------
-                    # Antal nyheder
-                    # ----------------------------------------
 
                     if 1 <= antal <= 20:
 
@@ -414,8 +496,6 @@ def admin():
 
                     conn.commit()
 
-                    # Tøm nyhedscachen så de nye
-                    # indstillinger bruges med det samme.
                     reset_news_cache()
 
                 except (
@@ -460,10 +540,6 @@ def admin():
                     )
 
                     conn.commit()
-
-            # ------------------------------------------------
-            # TILBAGE TIL ADMIN
-            # ------------------------------------------------
 
             return redirect(
                 url_for("admin.admin")
@@ -511,6 +587,94 @@ def admin():
             )
         )
 
+        sidebar_bredde = (
+            get_indstilling(
+                conn,
+                "sidebar_bredde",
+                200
+            )
+        )
+
+        ticker_hoejde = (
+            get_indstilling(
+                conn,
+                "ticker_hoejde",
+                60
+            )
+        )
+
+        vis_ticker = (
+            get_indstilling(
+                conn,
+                "vis_ticker",
+                "1"
+            )
+        )
+
+        rss_url = (
+            get_indstilling(
+                conn,
+                "rss_url",
+                DR_RSS_URL
+            )
+        )
+
+        rss_label = (
+            get_indstilling(
+                conn,
+                "rss_label",
+                "NYHEDER"
+            )
+        )
+
+        program_id = (
+            get_indstilling(
+                conn,
+                "program_id",
+                "36"
+            )
+        )
+
+        program_track = (
+            get_indstilling(
+                conn,
+                "program_track",
+                "Hovedprogram"
+            )
+        )
+
+        program_view = (
+            get_indstilling(
+                conn,
+                "program_view",
+                "calendar"
+            )
+        )
+
+        program_from = (
+            get_indstilling(
+                conn,
+                "program_from",
+                "1/7/2026"
+            )
+        )
+
+        program_to = (
+            get_indstilling(
+                conn,
+                "program_to",
+                "30/7/2026"
+            )
+        )
+
+        vis_program = (
+            get_indstilling(
+                conn,
+                "vis_program",
+                "1"
+            )
+        )
+
     finally:
 
         conn.close()
@@ -550,19 +714,11 @@ def admin():
         free_gb = 0
         used_percent = 0
 
-    # ========================================================
-    # DATO
-    # ========================================================
-
     current_date = (
         datetime.now().strftime(
             "%Y-%m-%d"
         )
     )
-
-    # ========================================================
-    # RENDER ADMIN
-    # ========================================================
 
     return render_template(
         "admin.html",
@@ -589,6 +745,50 @@ def admin():
 
         nuvaerende_by=(
             nuvaerende_by
+        ),
+
+        sidebar_bredde=(
+            sidebar_bredde
+        ),
+
+        ticker_hoejde=(
+            ticker_hoejde
+        ),
+
+        vis_ticker=(
+            str(vis_ticker)
+        ),
+
+        rss_url=(
+            rss_url
+        ),
+
+        rss_label=(
+            rss_label
+        ),
+
+        program_id=(
+            program_id
+        ),
+
+        program_track=(
+            program_track
+        ),
+
+        program_view=(
+            program_view
+        ),
+
+        program_from=(
+            program_from
+        ),
+
+        program_to=(
+            program_to
+        ),
+
+        vis_program=(
+            str(vis_program)
         ),
 
         byer=list(
@@ -674,10 +874,6 @@ def skift_status(id):
                 error="Medie ikke fundet"
             ), 404
 
-        # ----------------------------------------------------
-        # Et udløbet medie må ikke aktiveres igen
-        # ----------------------------------------------------
-
         if ny_status == 1:
 
             udloebs_dato = medie["udloebs_dato"]
@@ -688,7 +884,7 @@ def skift_status(id):
 
                     return jsonify(
                         success=False,
-                        error="Mediet er udløbet"
+                        error="Mediet er udl\u00f8bet"
                     ), 400
 
         conn.execute(
@@ -713,8 +909,9 @@ def skift_status(id):
         success=True
     )
 
+
 # ============================================================
-# ÆNDRE STARTDATO OG UDLØBSDATO
+# AENDRE STARTDATO OG UDLOEBSDATO
 # ============================================================
 
 @admin_bp.route(
@@ -738,10 +935,6 @@ def aendre_datoer(id):
         "udloebs_dato",
         ""
     ).strip()
-
-    # --------------------------------------------------------
-    # Valider datoformat
-    # --------------------------------------------------------
 
     def gyldig_dato(dato):
 
@@ -771,10 +964,6 @@ def aendre_datoer(id):
             url_for("admin.admin")
         )
 
-    # --------------------------------------------------------
-    # Kontroller at startdato ikke ligger efter udløbsdato
-    # --------------------------------------------------------
-
     if (
         start_dato
         and udloebs_dato
@@ -788,11 +977,6 @@ def aendre_datoer(id):
     conn = get_db_connection()
 
     try:
-
-        # ----------------------------------------------------
-        # Hvis udløbsdato er overskredet,
-        # skal mediet være inaktivt.
-        # ----------------------------------------------------
 
         if udloebs_dato:
 
@@ -820,14 +1004,6 @@ def aendre_datoer(id):
 
             else:
 
-                # ------------------------------------------------
-                # Udløbsdato er stadig gyldig.
-                #
-                # Vi ændrer IKKE aktiv-status her.
-                # Det betyder, at hvis brugeren manuelt har
-                # deaktiveret mediet, forbliver det deaktiveret.
-                # ------------------------------------------------
-
                 conn.execute(
                     """
                     UPDATE medier
@@ -844,10 +1020,6 @@ def aendre_datoer(id):
                 )
 
         else:
-
-            # ----------------------------------------------------
-            # Ingen udløbsdato
-            # ----------------------------------------------------
 
             conn.execute(
                 """
@@ -991,3 +1163,32 @@ def uploaded_file(filename):
         ],
         filename
     )
+
+
+# ============================================================
+# TILLAD REBOOT FRA ADMINSIDE
+# ============================================================
+
+@admin_bp.route(
+    "/reboot-system",
+    methods=["POST"]
+)
+def reboot_system():
+
+    if not session.get("logget_ind"):
+        return redirect(
+            url_for("auth.login")
+        )
+
+    subprocess.Popen(
+        ["sudo", "reboot"]
+    )
+
+    return """
+    <html>
+    <body style="font-family: Arial; text-align: center; padding-top: 50px; background: #f4f5f9;">
+        <h2>Raspberry Pi genstarter nu...</h2>
+        <p>Vent cirka 30-45 sekunder, og genindlaes derefter siden.</p>
+    </body>
+    </html>
+    """

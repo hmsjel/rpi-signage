@@ -78,7 +78,7 @@
             display: grid;
 
             grid-template-columns:
-                repeat(6, minmax(0, 1fr));
+                repeat(4, minmax(0, 1fr));
 
             gap: 14px;
         }
@@ -185,6 +185,11 @@
 
         .purple {
             background: #6f42c1;
+        }
+
+
+        .orange {
+            background: #fd7e14;
         }
 
 
@@ -492,12 +497,22 @@
            MOBILE
            ==================================================== */
 
-        @media (max-width: 1200px) {
+        @media (max-width: 1400px) {
 
             .settings-grid {
 
                 grid-template-columns:
-                    repeat(3, 1fr);
+                    repeat(4, 1fr);
+            }
+        }
+
+
+        @media (max-width: 1000px) {
+
+            .settings-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
             }
         }
 
@@ -541,16 +556,34 @@
 <div class="topbar">
 
     <h1>
-        🖥️ Signage Admin Panel
+        &#128421;&#65039; Signage Admin Panel
     </h1>
 
 
-    <a
-        class="logout"
-        href="{{ url_for('auth.logout') }}"
-    >
-        ↪ Log ud
-    </a>
+    <div style="display: flex; gap: 10px; align-items: center;">
+
+        <form
+            action="{{ url_for('admin.reboot_system') }}"
+            method="POST"
+            style="margin: 0;"
+            onsubmit="return confirm('Er du sikker p\u00e5, at du vil genstarte hele Raspberry Pi-sk\u00e6rmen?')"
+        >
+            <button
+                type="submit"
+                style="background: #fd7e14; margin: 0; padding: 10px 18px; border-radius: 6px; width: auto;"
+            >
+                &#128260; Genstart sk&aelig;rm
+            </button>
+        </form>
+
+        <a
+            class="logout"
+            href="{{ url_for('auth.logout') }}"
+        >
+            &#8618; Log ud
+        </a>
+
+    </div>
 
 </div>
 
@@ -570,7 +603,7 @@
     <div class="card">
 
         <h2>
-            ☁️ Upload nyt medie
+            &#9729;&#65039; Upload nyt medie
         </h2>
 
 
@@ -581,7 +614,7 @@
         >
 
             <label>
-                Vælg billede eller video:
+                V&aelig;lg billede eller video:
             </label>
 
 
@@ -605,7 +638,7 @@
 
 
             <label>
-                Udløbsdato (valgfri):
+                Udl&oslash;bsdato (valgfri):
             </label>
 
 
@@ -635,7 +668,7 @@
     <div class="card">
 
         <h2>
-            📰 Tilføj rullende nyhed
+            &#128240; Tilf&oslash;j rullende nyhed
         </h2>
 
 
@@ -661,7 +694,7 @@
                 class="green"
                 type="submit"
             >
-                Tilføj til ticker
+                Tilf&oslash;j til ticker
             </button>
 
         </form>
@@ -677,7 +710,7 @@
     <div class="card">
 
         <h2>
-            🖼️ Slideshow hastighed
+            &#128444;&#65039; Slideshow hastighed
         </h2>
 
 
@@ -721,7 +754,7 @@
     <div class="card">
 
         <h2>
-            ⏱️ Nyhedsbjælke hastighed
+            &#9201;&#65039; Nyhedsbj&aelig;lke hastighed
         </h2>
 
 
@@ -765,7 +798,7 @@
     <div class="card">
 
         <h2>
-            ☁️ Vejr-lokation
+            &#9729;&#65039; Vejr-lokation
         </h2>
 
 
@@ -775,7 +808,7 @@
         >
 
             <label>
-                Vælg by:
+                V&aelig;lg by:
             </label>
 
 
@@ -813,13 +846,13 @@
 
 
     <!-- ====================================================
-         DR NYHEDER
+         RSS NYHEDER
          ==================================================== -->
 
     <div class="card">
 
         <h2>
-            📰 Nyheder (DR)
+            &#128240; Nyheder (RSS)
         </h2>
 
 
@@ -827,6 +860,33 @@
             action="{{ url_for('admin.admin') }}"
             method="POST"
         >
+
+            <label>
+                RSS Feed URL:
+            </label>
+
+
+            <input
+                type="url"
+                name="rss_url"
+                value="{{ rss_url }}"
+                placeholder="https://..."
+                required
+            >
+
+
+            <label>
+                Kilde-navn (foran nyheder):
+            </label>
+
+
+            <input
+                type="text"
+                name="rss_label"
+                value="{{ rss_label }}"
+                placeholder="F.eks. DR NYHEDER"
+            >
+
 
             <label>
                 Opdateringsinterval (sekunder):
@@ -868,12 +928,226 @@
         </form>
 
 
+        <form
+            action="{{ url_for('admin.admin') }}"
+            method="POST"
+            style="margin-top: 10px;"
+        >
+            <input
+                type="hidden"
+                name="vis_ticker"
+                value="{{ '0' if vis_ticker == '1' else '1' }}"
+            >
+
+            <button
+                type="submit"
+                class="{{ 'gray' if vis_ticker == '1' else 'green' }}"
+            >
+                {{ 'Skjul nyhedsbj&aelig;lke' | safe if vis_ticker == '1' else 'Vis nyhedsbj&aelig;lke' | safe }}
+            </button>
+        </form>
+
+
         <div class="hint">
 
-            DR-nyheder hentes automatisk
-            med det valgte interval.
+            Nyheder hentes automatisk fra det valgte RSS-link.
 
         </div>
+
+    </div>
+
+
+
+    <!-- ====================================================
+         VINDUESSTOERRELSER
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            &#128208; Vinduesst&oslash;rrelser
+        </h2>
+
+
+        <form
+            action="{{ url_for('admin.admin') }}"
+            method="POST"
+        >
+
+            <label>
+                Sidepanel bredde (px):
+            </label>
+
+
+            <input
+                type="number"
+                name="sidebar_bredde"
+                value="{{ sidebar_bredde }}"
+                min="100"
+                max="800"
+                required
+            >
+
+
+            <label>
+                Nyhedsbj&aelig;lke h&oslash;jde (px):
+            </label>
+
+
+            <input
+                type="number"
+                name="ticker_hoejde"
+                value="{{ ticker_hoejde }}"
+                min="30"
+                max="300"
+                required
+            >
+
+
+            <button
+                class="orange"
+                type="submit"
+            >
+                Gem st&oslash;rrelser
+            </button>
+
+        </form>
+
+
+        <div class="hint">
+
+            Standard: 200 px bredde og 60 px h&oslash;jde.
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ====================================================
+         PROGRAM (SIDEPANEL)
+         ==================================================== -->
+
+    <div class="card">
+
+        <h2>
+            &#128197; Program (Sidepanel)
+        </h2>
+
+
+        <form
+            action="{{ url_for('admin.admin') }}"
+            method="POST"
+        >
+
+            <label>
+                Program ID:
+            </label>
+
+
+            <input
+                type="text"
+                name="program_id"
+                value="{{ program_id }}"
+                required
+            >
+
+
+            <label>
+                Spornavn (tom = alle spor):
+            </label>
+
+
+            <input
+                type="text"
+                name="program_track"
+                value="{{ program_track }}"
+                placeholder="F.eks. Hovedprogram"
+            >
+
+
+            <label>
+                Visningstype:
+            </label>
+
+
+            <select name="program_view">
+
+                <option
+                    value="calendar"
+                    {% if program_view == 'calendar' %}
+                        selected
+                    {% endif %}
+                >
+                    Kalendervisning
+                </option>
+
+                <option
+                    value="agenda"
+                    {% if program_view == 'agenda' %}
+                        selected
+                    {% endif %}
+                >
+                    Listevisning (Agenda)
+                </option>
+
+            </select>
+
+
+            <label>
+                Fra dato (D/M/&Aring;&Aring;&Aring;&Aring;):
+            </label>
+
+
+            <input
+                type="text"
+                name="program_from"
+                value="{{ program_from }}"
+                placeholder="1/7/2026"
+            >
+
+
+            <label>
+                Til dato (D/M/&Aring;&Aring;&Aring;&Aring;):
+            </label>
+
+
+            <input
+                type="text"
+                name="program_to"
+                value="{{ program_to }}"
+                placeholder="30/7/2026"
+            >
+
+
+            <button
+                class="blue"
+                type="submit"
+            >
+                Gem program
+            </button>
+
+        </form>
+
+
+        <form
+            action="{{ url_for('admin.admin') }}"
+            method="POST"
+            style="margin-top: 10px;"
+        >
+            <input
+                type="hidden"
+                name="vis_program"
+                value="{{ '0' if vis_program == '1' else '1' }}"
+            >
+
+            <button
+                type="submit"
+                class="{{ 'gray' if vis_program == '1' else 'green' }}"
+            >
+                {{ 'Skjul program' if vis_program == '1' else 'Vis program' }}
+            </button>
+        </form>
 
     </div>
 
@@ -889,7 +1163,7 @@
 <div class="card storage">
 
     <h2>
-        💾 Lagerplads
+        &#128190; Lagerplads
     </h2>
 
 
@@ -915,7 +1189,7 @@
         {{ disk_used_gb }} GB brugt
         af {{ disk_total_gb }} GB
 
-        • {{ disk_used_percent }}%
+        &bull; {{ disk_used_percent }}%
         af disken er brugt.
 
     </div>
@@ -938,7 +1212,7 @@
     <div class="card">
 
         <h2>
-            📰 Rullende nyheder (lokale)
+            &#128240; Rullende nyheder (lokale)
         </h2>
 
 
@@ -1019,7 +1293,7 @@
     <div class="card">
 
         <h2>
-            🖼️ Nuværende medier
+            &#128444;&#65039; Nuv&aelig;rende medier
         </h2>
 
 
@@ -1143,7 +1417,7 @@
                             {% if udloebet %}
 
                                 <span class="status status-expired">
-                                    Udløbet
+                                    Udl&oslash;bet
                                 </span>
 
                             {% elif starter_senere %}
@@ -1185,7 +1459,7 @@
 
 
 
-                        <!-- UDLØBSDATO -->
+                        <!-- UDLOEBSDATO -->
 
                         <td>
 
@@ -1241,7 +1515,7 @@
 
                                 {% if udloebet %}
                                     disabled
-                                    title="Mediet er udløbet"
+                                    title="Mediet er udl&oslash;bet"
                                 {% elif starter_senere %}
                                     title="Mediet starter {{ startdato }}"
                                 {% endif %}
@@ -1348,7 +1622,7 @@ async function opdaterStatus(checkbox) {
 
             throw new Error(
                 data.error ||
-                "Kunne ikke ændre status"
+                "Kunne ikke \u00e6ndre status"
             );
 
         }
@@ -1368,7 +1642,7 @@ async function opdaterStatus(checkbox) {
 
         alert(
             error.message ||
-            "Kunne ikke ændre mediestatus."
+            "Kunne ikke \u00e6ndre mediestatus."
         );
 
     }

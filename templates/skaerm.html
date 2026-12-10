@@ -19,6 +19,16 @@
         href="{{ url_for('static', filename='style.css') }}"
     >
 
+    <style>
+        :root {
+            --sidebar-width: {{ sidebar_bredde | default(200) }}px;
+            --ticker-height: {{ (ticker_hoejde | default(60)) if vis_ticker != '0' else 0 }}px;
+        }
+        {% if vis_ticker == '0' %}
+        .ticker-wrap { display: none !important; }
+        {% endif %}
+    </style>
+
 </head>
 
 
@@ -40,6 +50,7 @@
                 <video
                     src="{{ url_for('admin.uploaded_file', filename=medie['filnavn']) }}"
                     class="slide {% if loop.first %}active{% endif %}"
+                    autoplay
                     muted
                     playsinline
                     preload="auto"
@@ -109,6 +120,17 @@
 
     </div>
 
+
+    <div class="program-section" {% if vis_program == '0' %}style="display: none;"{% endif %}>
+
+        <iframe
+            src="{{ program_url }}"
+            title="Program"
+            frameborder="0"
+        ></iframe>
+
+    </div>
+
 </div>
 
 
@@ -164,6 +186,9 @@ const VEJR_INTERVAL =
 
 const BURNIN_INTERVAL =
     120000;
+
+const PROGRAM_INTERVAL =
+    900000;
 
 
 /* ============================================================
@@ -263,6 +288,8 @@ function koerSlideshow() {
         aktivtMedie.tagName === "VIDEO"
     ) {
 
+        aktivtMedie.muted = true;
+
         aktivtMedie.currentTime = 0;
 
 
@@ -275,7 +302,13 @@ function koerSlideshow() {
 
 
         aktivtMedie.play().catch(
-            () => {}
+            () => {
+                slideshowTimeout =
+                    setTimeout(
+                        skiftMedie,
+                        billedMillisekunder
+                    );
+            }
         );
 
 
@@ -374,7 +407,7 @@ function skiftMedie() {
 
 
 /* ============================================================
-   OPDATER MEDIER
+   OPDATER MEDIER & VINDUESSTØRRELSER
    ============================================================ */
 
 async function tjekEfterNyeMedier() {
@@ -397,6 +430,42 @@ async function tjekEfterNyeMedier() {
 
         const data =
             await response.json();
+
+        const tickerWrap = document.querySelector(".ticker-wrap");
+        if (data.vis_ticker === "0") {
+            if (tickerWrap) tickerWrap.style.display = "none";
+            document.documentElement.style.setProperty("--ticker-height", "0px");
+        } else {
+            if (tickerWrap) tickerWrap.style.display = "flex";
+            if (data.ticker_hoejde && data.ticker_hoejde > 0) {
+                document.documentElement.style.setProperty("--ticker-height", data.ticker_hoejde + "px");
+            }
+        }
+
+
+        const programSection = document.querySelector(".program-section");
+        const programIframe = document.querySelector(".program-section iframe");
+
+        if (programSection) {
+            programSection.style.display = (data.vis_program === "0") ? "none" : "block";
+        }
+
+        if (programIframe && data.program_url && programIframe.getAttribute("src") !== data.program_url) {
+            programIframe.setAttribute("src", data.program_url);
+        }
+
+
+        if (
+            data.sidebar_bredde &&
+            data.sidebar_bredde > 0
+        ) {
+
+            document.documentElement.style.setProperty(
+                "--sidebar-width",
+                data.sidebar_bredde + "px"
+            );
+
+        }
 
 
         if (
@@ -526,9 +595,8 @@ async function tjekEfterNyeMedier() {
                         );
 
                     element.muted = true;
-
+                    element.autoplay = true;
                     element.playsInline = true;
-
                     element.preload = "auto";
 
                 } else {
@@ -1112,6 +1180,28 @@ function skiftBurnIn() {
 
 
 /* ============================================================
+   OPDATER PROGRAM
+   ============================================================ */
+
+function opdaterProgram() {
+
+    const iframe =
+        document.querySelector(
+            ".program-section iframe"
+        );
+
+    if (iframe) {
+
+        iframe.src =
+            iframe.src;
+
+    }
+
+}
+
+
+
+/* ============================================================
    START
    ============================================================ */
 
@@ -1182,6 +1272,16 @@ reloadTickerNews()
 setInterval(
     skiftBurnIn,
     BURNIN_INTERVAL
+);
+
+
+/*
+ * Program opdatering
+ */
+
+setInterval(
+    opdaterProgram,
+    PROGRAM_INTERVAL
 );
 
 

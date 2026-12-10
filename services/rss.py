@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 import time
 import requests
 import feedparser
@@ -8,6 +9,7 @@ from config import (
 
 from database.db import get_db_connection
 from database.settings import (
+    get_indstilling,
     get_dr_antal,
     get_dr_interval_sekunder,
 )
@@ -29,7 +31,7 @@ def reset_news_cache():
 
 
 # ============================================================
-# DR NYHEDER
+# RSS NYHEDER
 # ============================================================
 
 def hent_dr_nyheder():
@@ -42,15 +44,14 @@ def hent_dr_nyheder():
     try:
         antal = get_dr_antal(conn)
         interval = get_dr_interval_sekunder(conn)
+        rss_url = get_indstilling(conn, "rss_url", DR_RSS_URL)
+        rss_label = get_indstilling(conn, "rss_label", "NYHEDER")
     finally:
         conn.close()
 
-    # Brug det interval, der er valgt i admin.
-    #
-    # Eksempel:
-    # 60 sekunder  -> hent nye nyheder efter 60 sekunder
-    # 300 sekunder -> hent nye nyheder efter 5 minutter
-    # 3600 sekunder -> hent nye nyheder efter 1 time
+    if not rss_url:
+        rss_url = DR_RSS_URL
+
     if (
         news_cache["data"]
         and now - news_cache["timestamp"] < interval
@@ -62,7 +63,7 @@ def hent_dr_nyheder():
 
     try:
         response = requests.get(
-            DR_RSS_URL,
+            rss_url,
             headers={
                 "User-Agent": "Infoscreen/1.0"
             },
@@ -75,21 +76,21 @@ def hent_dr_nyheder():
             response.content
         )
 
+        prefix = f"{rss_label.strip()}: " if rss_label and rss_label.strip() else ""
+
         for entry in feed.entries[:antal]:
             titel = entry.get("title")
 
             if titel:
                 nyheder.append(
-                    f"++ DR NYHEDER: {titel} ++"
+                    f"++ {prefix}{titel} ++"
                 )
 
     except Exception as error:
         print(
-            f"Kunne ikke hente DR RSS: {error}"
+            f"Kunne ikke hente RSS ({rss_url}): {error}"
         )
 
-        # Hvis DR ikke kan kontaktes,
-        # brug de seneste nyheder fra cachen.
         if news_cache["data"]:
             return news_cache["data"][:antal]
 
