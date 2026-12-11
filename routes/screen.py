@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+import socket
+
 from flask import (
     Blueprint,
     render_template,
@@ -29,8 +31,24 @@ screen_bp = Blueprint(
 )
 
 
+def hent_lokal_ip():
+    try:
+        s = socket.socket(
+            socket.AF_INET,
+            socket.SOCK_DGRAM
+        )
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+        s.close()
+        return ip
+    except Exception:
+        return "Ingen netvaerk"
+
+
 @screen_bp.route("/")
 def skaerm():
+
+    lokal_ip = hent_lokal_ip()
 
     conn = get_db_connection()
 
@@ -156,6 +174,8 @@ def skaerm():
         program_url=program_url,
 
         vis_program=str(vis_program),
+
+        lokal_ip=lokal_ip,
 
         ikon="cloud-sun"
     )

@@ -34,6 +34,25 @@
 
 <body>
 
+{% if lokal_ip %}
+<div id="ip-overlay" style="
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    font-family: monospace;
+    font-size: 16px;
+    z-index: 9999;
+    transition: opacity 1s ease;
+">
+    IP: <strong>{{ lokal_ip }}:5000</strong>
+</div>
+{% endif %}
+
 
 <!-- ============================================================
      MEDIEOMRÅDE
@@ -1283,6 +1302,14 @@ setInterval(
     opdaterProgram,
     PROGRAM_INTERVAL
 );
+
+const ipOverlay = document.getElementById("ip-overlay");
+if (ipOverlay) {
+    setTimeout(() => {
+        ipOverlay.style.opacity = "0";
+        setTimeout(() => ipOverlay.remove(), 1000);
+    }, 20000);
+}
 
 
 </script>
